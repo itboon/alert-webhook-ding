@@ -1,0 +1,14 @@
+app:
+  debug: false
+  environment: "prod"
+
+server:
+  host: "0.0.0.0"
+  port: 8099
+
+log:
+  level: "warn"
+  output: "file"
+
+features:
+  enable_swagger: false
