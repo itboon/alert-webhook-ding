@@ -48,8 +48,10 @@ jobs:
             echo "app_version_short=$(echo $app_version | sed -E 's/.[0-9]+$//')" >> $GITHUB_OUTPUT
             sha_tag="v${app_version}-${sha_short}"
             echo "sha_tag=$sha_tag" >> $GITHUB_OUTPUT
-            latest_version_prefix=$(echo "$APP_LATEST_VERSION" | grep -Eo 'v[0-9]+\.[0-9]+\.')
-            app_version_prefix=$(echo "$app_version" | grep -Eo 'v[0-9]+\.[0-9]+\.')
+            latest_version_prefix=$(echo "$APP_LATEST_VERSION" | grep -Eo '^[0-9]+\.[0-9]+')
+            app_version_prefix=$(echo "$app_version" | grep -Eo '^[0-9]+\.[0-9]+')
+            echo "[env] app_version_prefix: $app_version_prefix"
+            echo "[env] latest_version_prefix: $latest_version_prefix"
             if [[ "$app_version_prefix" == "$latest_version_prefix" ]]; then
               echo "latest_or_sha=latest" >> $GITHUB_OUTPUT
             else
